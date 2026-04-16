@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>777 GALERI - Materi Slot Eksklusif</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+        
+        body {
+            background: linear-gradient(180deg, #0a0a0a 0%, #1f1f1f 100%);
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        
+        .header-font { font-family: 'Press Start 2P', system-ui; }
+        
+        .neon-text {
+            text-shadow: 0 0 10px #f59e0b, 0 0 20px #f59e0b, 0 0 40px #22d3ee;
+        }
+        
+        .card {
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px -10px rgb(245 158 11 / 0.5);
+        }
+        
+        .btn-copy {
+            transition: all 0.2s;
+        }
+        
+        .btn-copy:active {
+            transform: scale(0.95);
+        }
+        
+        @keyframes coin-fall {
+            0% { transform: translateY(-120vh) rotate(0deg); }
+            100% { transform: translateY(120vh) rotate(720deg); }
+        }
+    </style>
+</head>
+<body class="min-h-screen text-white pb-12">
+
+    <!-- Header -->
+    <header class="bg-black border-b-4 border-[#f59e0b] sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-14 h-14 bg-gradient-to-br from-[#f59e0b] to-red-600 rounded-2xl flex items-center justify-center text-4xl">🎰</div>
+                <div>
+                    <h1 class="header-font text-3xl tracking-widest neon-text">777 GALERI</h1>
+                    <p class="text-[#f59e0b] text-xs">MATERI PROMO SLOT</p>
+                </div>
+            </div>
+            <div class="text-sm bg-black border border-[#22d3ee] text-[#22d3ee] px-5 py-2 rounded-3xl">MODE HANYA BACA</div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <div class="relative overflow-hidden bg-gradient-to-br from-black to-zinc-900 py-12 border-b-8 border-[#f59e0b]">
+        <div id="coins" class="absolute inset-0 pointer-events-none"></div>
+        <div class="max-w-6xl mx-auto px-4 text-center relative z-10">
+            <h2 class="text-5xl md:text-6xl header-font neon-text mb-4">KOLEKSI MATERI</h2>
+            <p class="text-xl text-[#22d3ee] max-w-xl mx-auto">Semua teks promo siap copy • Gaya kasino mewah • Responsif di HP</p>
+        </div>
+    </div>
+
+    <!-- Search -->
+    <div class="max-w-6xl mx-auto px-4 -mt-6 relative z-20">
+        <div class="bg-zinc-950 border-4 border-[#f59e0b] rounded-3xl p-2">
+            <div class="flex items-center bg-black rounded-3xl px-5 py-4">
+                <input id="searchInput" 
+                       type="text" 
+                       placeholder="Cari teks promo atau kata kunci..." 
+                       onkeyup="if(event.key==='Enter') filterMaterials()"
+                       class="flex-1 bg-transparent text-lg outline-none text-white placeholder:text-amber-300">
+                <button onclick="filterMaterials()" 
+                        class="bg-[#f59e0b] hover:bg-amber-400 text-black font-bold px-8 py-3 rounded-3xl">CARI</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Categories -->
+    <div class="max-w-6xl mx-auto px-4 mt-10">
+        <h3 class="text-2xl font-bold mb-4 flex items-center gap-2">📂 KATEGORI</h3>
+        <div id="categoryBtns" class="flex flex-wrap gap-3"></div>
+    </div>
+
+    <!-- Materials Grid -->
+    <div class="max-w-6xl mx-auto px-4 mt-8">
+        <div id="count" class="text-[#22d3ee] mb-4"></div>
+        <div id="grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        
+        <div id="empty" class="hidden text-center py-20">
+            <div class="text-7xl mb-4">😕</div>
+            <p class="text-xl">Tidak ada materi yang ditemukan</p>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 bg-gradient-to-r from-[#f59e0b] to-[#22d3ee] text-black font-bold px-8 py-4 rounded-3xl shadow-2xl flex items-center gap-3 z-[100]"></div>
+
+    <script>
+        // ==================== 素材数据（已全部替换为你提供的内容） ====================
+        let materials = [
+            {
+                id: 1,
+                category: "Promo",
+                title: "Testimoni - Hubungi Member",
+                content: "Maaf mengganggu, aku disuruh atasan aku untuk menghubungi nomer kakak karena nomer kakak terpilih menjadi testimoni situs ku. Karena disini tertera kakaknya sering kalah di beberapa situs."
+            },
+            {
+                id: 2,
+                category: "Promo",
+                title: "Ajakan VIP4",
+                content: "Sebelumnya maaf mengganggu, aku disuruh atasan aku untuk menghubungi nomer kakak karena nomer kakak terpilih menjadi testimoni situs ku. Karena disini tertera kakaknya sering kalah di beberapa situs.\n\nKakaknya mau ga jadi member VIP4 untuk kami jadiin pemain beruntung di situs kami? Situs baru lagi ngumpulin orang WD.\nKakak juga bisa langsung klaim bonus new member, bonus harian, dan juga bonus mingguan."
+            },
+            {
+                id: 3,
+                category: "Promo",
+                title: "Bonus Balas Dendam 10K",
+                content: "Ka jangan sedih atau takut kalah dan rungkat, di situs kami ada kompensasi dana balas dendam sebanyak 10k. Nanti dananya langsung masuk ke akun kakak 1x24 jam. Ada banyak pengguna yang kalah di puteran pertama tapi malah menang dan profit besar saat main dengan dana balas dendam 🥰"
+            },
+            {
+                id: 4,
+                category: "Aktivitas Situs Web",
+                title: "Bonus & VIP",
+                content: "1. WELCOME BONUS\nDEPO 50K BONUS 10K + 10FS TO=10\nDEPO 100K BONUS 20K + 10FS TO=9\nDEPO 200K BONUS 40K + 10FS TO=8\nDEPO 300K BONUS 40K + 10FS TO=8\n.....\nSEMUA DEPO BONUS 20%\nDEPO MAX BONUS 40K\n\n2. VIP4\n\n3. Bonus Kekalahan (T+1)\nBONUS 10K"
+            },
+            {
+                id: 5,
+                category: "Promo",
+                title: "New Member Minimal Deposit 50K",
+                content: "Masih tanggal muda tapi dompet udah sesek nafas ka? Mau judi tapi takut rungkat? Jangan khawatir kak, di situsku ada banyak keuntungan buat new member. Gak bikin dompet kakak makin tipis karena minimal deposit nya cuman 50k. Deposit minimal untuk profit maksimal. Yuk kak, aku arahin caranya 🥰"
+            },
+            {
+                id: 6,
+                category: "Tips",
+                title: "Strategi RTP Tinggi",
+                content: "Pilih game dengan RTP 96% ke atas. Main di waktu malam hari untuk volatilitas lebih baik..."
+            }
+        ];
+
+        let currentCategory = "Semua";
+        let searchKeyword = "";
+
+        // ==================== 创建金币动画 ====================
+        function createCoins() {
+            const container = document.getElementById('coins');
+            for (let i = 0; i < 12; i++) {
+                const coin = document.createElement('div');
+                coin.className = 'absolute text-4xl pointer-events-none';
+                coin.style.left = Math.random() * 100 + '%';
+                coin.style.animation = `coin-fall ${8 + Math.random() * 6}s linear infinite`;
+                coin.style.animationDelay = `-${Math.random() * 10}s`;
+                coin.style.opacity = 0.6 + Math.random() * 0.4;
+                coin.textContent = '🪙';
+                container.appendChild(coin);
+            }
+        }
+
+        // ==================== 渲染分类按钮 ====================
+        function renderCategories() {
+            const cats = ["Semua", ...new Set(materials.map(m => m.category))];
+            const container = document.getElementById('categoryBtns');
+            container.innerHTML = '';
+
+            cats.forEach(cat => {
+                const active = cat === currentCategory ? 'bg-[#f59e0b] text-black font-bold' : 'bg-zinc-900 hover:bg-zinc-800 border border-[#f59e0b]/40';
+                const btn = document.createElement('button');
+                btn.className = `px-6 py-3 rounded-3xl text-base ${active}`;
+                btn.textContent = cat;
+                btn.onclick = () => {
+                    currentCategory = cat;
+                    renderCategories();
+                    renderGrid();
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        // ==================== 渲染素材卡片（手机端已优化） ====================
+        function renderGrid() {
+            const grid = document.getElementById('grid');
+            grid.innerHTML = '';
+
+            const filtered = materials.filter(item => {
+                const matchCat = currentCategory === "Semua" || item.category === currentCategory;
+                const matchSearch = !searchKeyword || 
+                    (item.title && item.title.toLowerCase().includes(searchKeyword)) ||
+                    (item.content && item.content.toLowerCase().includes(searchKeyword));
+                return matchCat && matchSearch;
+            });
+
+            document.getElementById('count').innerHTML = `Menampilkan <span class="font-bold">${filtered.length}</span> materi`;
+
+            if (filtered.length === 0) {
+                document.getElementById('empty').classList.remove('hidden');
+                return;
+            } else {
+                document.getElementById('empty').classList.add('hidden');
+            }
+
+            filtered.forEach(item => {
+                const div = document.createElement('div');
+                div.className = `card bg-zinc-900 border-2 border-[#f59e0b]/70 rounded-3xl overflow-hidden h-full flex flex-col`;
+
+                div.innerHTML = `
+                    <div class="p-5 flex-1">
+                        <div class="flex justify-between mb-4">
+                            <span class="text-xs font-bold bg-[#f59e0b]/10 text-[#f59e0b] px-4 py-1 rounded-3xl">${item.category}</span>
+                            <span class="text-2xl">📋</span>
+                        </div>
+                        <h3 class="font-bold text-lg leading-tight mb-4">${item.title || 'Promo Situs'}</h3>
+                        <div class="text-[#ddd] leading-relaxed text-[15px] whitespace-pre-line mb-6">${item.content}</div>
+                        
+                        <button onclick="copyToClipboard('${item.content.replace(/'/g, "\\'").replace(/\n/g, "\\n")}'); event.stopImmediatePropagation()" 
+                                class="btn-copy w-full bg-gradient-to-r from-[#f59e0b] to-amber-400 hover:brightness-110 text-black font-bold py-4 rounded-3xl text-base flex items-center justify-center gap-2">
+                            📋 Salin Teks
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(div);
+            });
+        }
+
+        // ==================== 一键复制 ====================
+        function copyToClipboard(text) {
+            const cleanText = text.replace(/\\n/g, '\n');
+            navigator.clipboard.writeText(cleanText).then(() => {
+                showToast('✅ Teks berhasil disalin!');
+            }).catch(() => {
+                showToast('❌ Gagal menyalin');
+            });
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 2500);
+        }
+
+        // ==================== 搜索 ====================
+        function filterMaterials() {
+            searchKeyword = document.getElementById('searchInput').value.toLowerCase().trim();
+            renderGrid();
+        }
+
+        // ==================== 初始化 ====================
+        function init() {
+            createCoins();
+            renderCategories();
+            renderGrid();
+            
+            // 按下 Enter 搜索
+            document.getElementById('searchInput').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') filterMaterials();
+            });
+        }
+
+        window.onload = init;
+    </script>
+</body>
+</html>
